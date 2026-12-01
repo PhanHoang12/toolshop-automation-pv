@@ -12,7 +12,10 @@ def test_catalog_sort_by_name_orders_visible_products(page, order):
     """Goal: sort by name. Precondition: a populated catalogue.
     Expected: visible names follow the selected alphabetical order."""
     home = HomePage(page).open()
+    expect(home.product_names.first).to_be_visible()
     home.sort_by(order)
     expect(home.sorting_completed).to_be_visible()
-    names = home.product_names.all_inner_texts()
+    expect(home.product_names.first).to_be_visible()
+    names = [name.strip().casefold() for name in home.product_names.all_inner_texts()]
+    assert len(set(names)) > 1, "sorting needs at least two distinct product names"
     assert names == sorted(names, reverse=order == "name,desc"), names
