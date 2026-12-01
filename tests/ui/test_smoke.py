@@ -52,6 +52,9 @@ def test_login_unknown_email_shows_error_and_keeps_login_url(page):
 def test_contact_empty_form_shows_subject_and_message_errors(page):
     """Goal: the contact form validates required fields.
     Precondition: an empty contact form in a fresh browser context.
-    Expected: Subject is required and Message is required are displayed."""
+    Expected: Subject/Message required errors; Home returns to the catalogue."""
     contact = ContactPage(page).open().submit()
     expect(contact.errors).to_contain_text(["Subject is required", "Message is required"])
+    contact.nav_home.click()
+    expect(page).to_have_url(re.compile(r"/(?:#/)?$"))
+    expect(HomePage(page).product_names.first).to_be_visible()

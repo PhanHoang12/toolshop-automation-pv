@@ -1,90 +1,171 @@
 # Toolshop Automation PV
 
-![CI](https://github.com/PhanHoang12/toolshop-automation-pv/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/PhanHoang12/toolshop-automation-pv/actions/workflows/ci.yml/badge.svg)](https://github.com/PhanHoang12/toolshop-automation-pv/actions/workflows/ci.yml)
 
-Repo nhóm cho đồ án Automation Testing với Python, Playwright và pytest.
+Đồ án Python, Playwright, pytest, Page Object Model và pytest-bdd.
+**28 trường hợp:** 10 API + 14 UI nghiệp vụ + 2 route + 2 ví dụ BDD.
+Route và BDD cũng có marker ui; tổng `pytest -m ui` là 18.
 
-## Kết quả CI
+**[Báo cáo 5 lỗi BUGGY](docs/BUG_REPORT.md)** · **[Vấn đáp và checklist](docs/FINAL_CHECKLIST.md)**.
+[Hướng dẫn sprint của giảng viên](https://github.com/jameboykks/toolshop-practice/blob/main/docs/sprint-3.md).
 
-![CI xanh](docs/screenshots/ci-green.png)
+## Phân công
 
-## Trace Viewer
+| Thành viên GitHub | Phần việc theo lịch sử Git | Bàn giao |
+|---|---|---|
+| PhanHoang12 | Framework/POM/smoke (68f388e); API/UI/route (156a70b) | Giải thích fixture/API/assertion, review báo cáo |
+| lethanhvu005 | BDD và CI ba browser (e1588d2, 22d047a, 2b7c593) | Giải thích step BDD/CI, đối chiếu artifact PROD–BUGGY |
 
-![Trace Viewer](docs/screenshots/trace-viewer.png)
+Sprint cuối có hỗ trợ Codex. Commit dùng danh tính Git đã cấu hình `lethanhvu005`;
+điều đó không chứng minh thành viên tự viết hay đã review phần AI.
+Nhóm cần bổ sung họ tên/MSSV và xác nhận phân công trước khi nộp.
 
-## Sprint 2 - nửa sau (25/11)
-
-- **BDD (`tests/bdd/`)**: Luồng nghiệp vụ giỏ hàng (`tests/bdd/features/cart.feature` và `tests/bdd/test_cart_bdd.py`) dùng `Scenario Outline` + `Examples`, step gọi lại page object (`HomePage`, `ProductPage`, `CartPage`).
-- **CI (`.github/workflows/ci.yml`)**: 3 trigger (`push` vào `main`, `pull_request`, `workflow_dispatch`), ma trận 3 trình duyệt (`chromium`, `firefox`, `webkit`), `fail-fast: false`, dựng Toolshop bằng Docker (`toolshop/`), chạy toàn bộ test với `-n 2 --reruns 1`, lưu HTML report và trace khi lỗi vào artifact riêng `report-${{ matrix.browser }}`.
-
-```powershell
-pytest tests/bdd -v -p no:cacheprovider
-```
-
-## Sprint 1
-
-Bốn smoke test dùng Page Object Model trong `tests/ui/test_smoke.py`:
-
-1. Tìm `pliers`: có kết quả, mọi tên sản phẩm chứa từ khóa.
-2. Thêm 3 `Claw Hammer`: toast thành công và badge giỏ hàng bằng 3.
-3. Đăng nhập bằng email không tồn tại: hiện lỗi, giữ URL đăng nhập.
-4. Gửi form Contact trống: báo thiếu Subject và Message.
-
-## Sprint 2 - nửa đầu (18/11)
-
-Bộ test có **24 trường hợp**: 10 API, 12 UI nghiệp vụ phủ sáu nhóm chức năng
-và 2 route. Ngày 17/11/2026 chạy Chromium đạt **24 passed in 67.84s**.
-Bốn smoke test Sprint 1 vẫn xanh.
-
-```powershell
-pytest --collect-only -q -p no:cacheprovider
-pytest -m api -v -p no:cacheprovider
-pytest -v -p no:cacheprovider
-```
-
-Test UI dùng marker `ui`, API dùng `api`, test mạng có thêm `route`.
-Muốn xem 12 trường hợp UI nghiệp vụ:
-
-```powershell
-pytest -m 'ui and not route' --headed --slowmo 700 -v -p no:cacheprovider
-```
-
-Xem bảng đối chiếu yêu cầu và hướng dẫn PR #2 tại [docs/sprint-2.md](docs/sprint-2.md).
-Cần một thành viên khác review và Approve trước khi merge PR #2.
-
-## Cài đặt trên Windows PowerShell
+## Cài đặt Windows PowerShell
 
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m playwright install chromium
-Copy-Item .env.example .env
-python -m pytest -m smoke
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+$env:PYTHONUTF8 = "1"
+python -m pytest --collect-only -q
 ```
 
-URL lấy từ `.env`. File này và `.venv/` không được commit.
+Muốn chạy đủ browser: `python -m playwright install chromium firefox webkit`.
+Biến shell ưu tiên hơn .env. PYTHONUTF8 tránh lỗi xdist với đường dẫn tiếng Việt.
+Bộ test Toolshop không cần token GitHub.
 
-## Xem trình duyệt chạy lần lượt
+## Chạy PROD
 
 ```powershell
-python -m pytest -m smoke --headed --slowmo 700 -v
+$env:PYTHONUTF8 = "1"
+$env:BASE_URL = "https://practicesoftwaretesting.com"
+$env:API_URL = "https://api.practicesoftwaretesting.com"
+$env:ROUTE_PREFIX = ""
+python -m pytest --browser chromium -n 2 --tracing retain-on-failure --screenshot only-on-failure --output=test-results/prod --html=report-prod.html --self-contained-html
 ```
 
-## Cấu trúc
+## Chạy BUGGY
 
-- `pages/`: locator và thao tác của từng trang.
-- `tests/ui/test_smoke.py`: kịch bản, assertion và docstring ba ý.
-- `conftest.py`: fixture, cấu hình URL và thuộc tính `data-test`.
-- `pytest.ini`: marker và cấu hình pytest.
+```powershell
+$env:PYTHONUTF8 = "1"
+$env:BASE_URL = "https://with-bugs.practicesoftwaretesting.com"
+$env:API_URL = "https://api-with-bugs.practicesoftwaretesting.com"
+$env:ROUTE_PREFIX = "/#"
+python -m pytest --browser chromium -n 2 --tracing retain-on-failure --screenshot only-on-failure --output=test-results/buggy --html=report-buggy.html --self-contained-html
+```
 
-## Quy tắc làm việc
+Chạy nguyên bộ, cùng assertion, không rerun/xfail/skip để che lỗi BUGGY.
+Khi quay lại PROD phải xóa ROUTE_PREFIX. Phân loại test đỏ theo BUG_REPORT.
 
-Mọi thay đổi vào `main` đi qua Pull Request, có ít nhất một thành viên khác
-Approve trước khi merge. Các thành viên làm việc trên nhánh riêng.
+```powershell
+python -m pytest -m api -v
+python -m pytest -m smoke --headed -v
+python -m pytest tests/bdd -v
+python -m pytest --browser firefox
+python -m pytest --browser webkit
+python -m playwright show-trace <duong-dan-trace.zip>
+```
 
-Locator nằm trong `pages/`; assertion nghiệp vụ nằm trong test.
-Chờ điều kiện hoặc phản hồi mạng thay vì chờ cố định.
-Test đăng nhập sai không sử dụng tài khoản mẫu của lớp.
+## Docker và CI
 
-Hướng dẫn đưa Sprint 1 lên GitHub và nghiệm thu: `docs/sprint-1.md`.
+Docker Desktop cần chạy Linux engine. Trong Bash/WSL/Git Bash:
+
+```bash
+export SPRINT=sprint5 ROUTE_PREFIX=""
+export BASE_URL=http://localhost:4200 API_URL=http://localhost:8091
+docker compose -f toolshop/docker-compose.yml up -d
+bash toolshop/start.sh
+python -m pytest --browser chromium -n 2
+```
+
+Để dùng BUGGY, đặt SPRINT=sprint5-with-bugs và ROUTE_PREFIX='/#', chạy lại
+compose/start trên môi trường thử nghiệm riêng. CI dùng database riêng mỗi job.
+
+Workflow chạy khi push main, pull_request, workflow_dispatch:
+
+- Job test: chromium/firefox/webkit, fail-fast false, toàn bộ suite, tối đa 1 rerun.
+- Job buggy: Chromium, continue-on-error true, SPRINT sprint5-with-bugs,
+  ROUTE_PREFIX /#, toàn bộ suite, **không rerun**.
+- Artifact: report-chromium/firefox/webkit và report-buggy; upload với if always, giữ 7 ngày.
+- **Không đặt BUGGY thành required check của main.** Step pytest đỏ do lỗi nghiệp vụ
+  là dự kiến; continue-on-error cho phép workflow tổng thành công. Setup/Docker đỏ
+  không phải bằng chứng lỗi sản phẩm.
+
+## Kết quả và hai ảnh minh chứng
+
+Ngày 01/12/2026, Windows/Python 3.12.10, Chromium, site công khai:
+
+| Lượt | Kết quả | Giới hạn |
+|---|---|---|
+| Bộ gốc PROD | 26 passed / 69.79s | Trước khi siết assertion cuối |
+| Bộ cuối PROD | **28 passed / 51.81s** | Cấu hình --reruns 1, thực tế không rerun |
+| Bộ cuối BUGGY | **11 failed, 16 passed, 1 error / 102.85s** | Không rerun, phân loại thành 5 lỗi độc lập |
+
+Hai lượt PROD trước lượt xanh cuối có 27 passed/1 failed do timeout account hoặc
+catalogue; không che kết quả thiếu ổn định này. Report local cuối:
+report-acceptance-prod.html và report-final-buggy.html.
+**Chưa chạy CI nhánh cuối; Docker daemon local chưa hoạt động.**
+
+Ảnh CI là **Sprint 2b**, commit 2b7c593,
+[run #4 đã thành công](https://github.com/PhanHoang12/toolshop-automation-pv/actions/runs/45379184513).
+Không dùng ảnh cũ để khẳng định sprint cuối đã xanh.
+
+![CI Sprint 2b](docs/screenshots/ci-green.png)
+
+Trace Viewer từ lượt BUGGY local ngày 01/12/2026, BUG-005: nhấn + vẫn là 1, expected 2.
+
+![Trace Viewer BUG-005](docs/screenshots/trace-viewer.png)
+
+## Bảng test case
+
+21 dòng triển khai thành 28 trường hợp. Tên file dưới nằm trong tests/api, tests/ui
+hoặc tests/bdd; xem hàm/docstring để đối chiếu assertion.
+
+| ID | Chức năng / file | Các bước | Dữ liệu | Kết quả mong đợi |
+|---|---|---|---|---|
+| API-01 | Giỏ / test_carts_api.py | POST giỏ → GET sản phẩm → POST thêm → GET giỏ | Sản phẩm đầu, quantity=2 | 201; đúng 1 dòng, product_id và quantity 2 |
+| API-02 | Catalogue / test_products_api.py | GET /products?page=1 | page=1 | 200, phân trang, ID/tên hợp lệ, giá dương |
+| API-03a–d | Search / test_products_api.py | GET /products/search?q=keyword | pliers, hammer, saw, wrench | 200; không rỗng; mọi tên chứa từ khóa (contract cần làm rõ trên BUGGY) |
+| API-04a–b | HTTP errors / test_products_api.py | GET không token | /users/me; /products/does-not-exist | 401; 404 |
+| API-05 | Register / test_users_api.py | POST /users/register | {} | 422; lỗi email/password |
+| API-06 | Profile / test_users_api.py | Đăng ký → login → GET /users/me với bearer | Email ngẫu nhiên/mật khẩu mạnh | 200, đúng email |
+| UI-01 | Search / test_smoke.py | Home → tìm | pliers | Có kết quả, mọi tên chứa pliers |
+| UI-02 | Add cart / test_smoke.py | Mở sản phẩm → nhập 3 → Add | Claw Hammer | Toast thành công; badge 3 |
+| UI-03 | Login sai / test_smoke.py | Điền → Login | nobody-here@example.com / Wrong-Password-123 | Invalid email or password; giữ URL login |
+| UI-04 | Contact/Home / test_smoke.py | Submit trống → Home | Trống | Subject/Message required; URL home và sản phẩm |
+| UI-05 | Search rỗng / test_catalog.py | Tìm từ không có | zzz-no-such-tool | There are no products found.; 0 thẻ |
+| UI-06a–b | Sort giá / test_catalog.py | Home → chọn sort | price,asc; price,desc | Giá không rỗng, đúng thứ tự |
+| UI-07 | Filter / test_catalog.py | Check Hammer | Nhãn Hammer | Checked; mọi tên chứa hammer |
+| UI-08 | Chi tiết / test_product.py | Đọc thẻ → mở → nhấn + | Sản phẩm đầu, quantity 1 | Đúng tên/giá; quantity 2 |
+| UI-09 | Giỏ / test_cart.py | Thêm 2 → mở giỏ | Combination Pliers | Đúng tên/quantity; giá dòng=đơn giá×2; tổng đúng |
+| UI-10 | Login trống / test_login.py | Submit trống | Trống | Email is required; Password is required |
+| UI-11 | Account / test_account.py | Login → lưu state → context mới → account | QA Bot mới | My account; menu QA Bot |
+| UI-12a–b | Sort tên / test_catalog_name_sort.py | Home → sort | name,asc; name,desc | Ít nhất 2 tên phân biệt, đúng thứ tự chuẩn hóa |
+| ROUTE-01 | Chặn ảnh / test_network.py | Route abort → Home | Regex ảnh | Có sản phẩm; thực sự chặn request |
+| ROUTE-02 | Mock rỗng / test_network.py | Fulfill rỗng → Home | EMPTY_PAGE | Thông báo no-results; 0 thẻ |
+| BDD-01a–b | Giỏ / test_cart_bdd.py | Home → sản phẩm → thêm → giỏ | Combination Pliers×1; Claw Hammer×3 | Đúng tên/quantity, giá dòng và tổng=đơn giá×quantity |
+
+## Sử dụng AI
+
+| Test/phần | Công cụ | AI viết gì | Sai/thiếu ở đâu | Sửa thành | Commit |
+|---|---|---|---|---|---|
+| test_catalog_sort_by_name_orders_visible_products | Codex | Test tham số hóa A–Z/Z–A | List rỗng vẫn sorted đúng; khoảng trắng/hoa thường; thiếu chờ thẻ | Chờ thẻ, strip/casefold, ít nhất 2 tên phân biệt, kiểm toàn bộ thứ tự | AI draft d7a061e; sửa addd134 |
+| Chi tiết sản phẩm | Codex | Rà test cũ | Contain chấp nhận tên dư; chưa kiểm + | Exact name; quantity 1 → + → 2 | Diff nhánh sprint-final-bug-report |
+| Contact | Codex | Rà smoke cũ | Chỉ kiểm required, bỏ sót đường Home | Click Home; kiểm URL và catalogue | Diff nhánh sprint-final-bug-report |
+| CI/tài liệu | Codex | Job BUGGY, phân loại, ảnh và báo cáo | Có thể nhầm môi trường/dữ liệu với bug | Loại 404 carts, storage state, search mô tả, marker ẩn; gộp BDD/cart | Commit sprint cuối |
+
+Bản nháp đã commit nguyên vẹn trước bản sửa. **Lượt rà soát thứ hai vẫn do AI
+thực hiện; chưa ghi nhận sinh viên tự review.** Thành viên cần tự đọc, giải thích,
+ghi phần sửa thật và commit tiếp nếu có; không nhận phần AI là code tự viết.
+
+## Cấu trúc và quy tắc
+
+- pages/: locator/thao tác; tests/: assertion; data/: dữ liệu; conftest.py: fixtures/env.
+- tests/bdd/features/: Gherkin; toolshop/: Docker/start; .github/workflows/: CI.
+- docs/: [Sprint 1](docs/sprint-1.md), [Sprint 2](docs/sprint-2.md), báo cáo, ảnh.
+
+Chờ điều kiện/phản hồi mạng, không chờ cố định. Không commit .env, token, .venv,
+test-results/, HTML report hoặc storage state. Main nhận thay đổi qua PR với
+ít nhất một thành viên khác Approve.

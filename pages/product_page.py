@@ -7,6 +7,7 @@ class ProductPage(BasePage):
         self.name = page.get_by_test_id("product-name")
         self.unit_price = page.get_by_test_id("unit-price")
         self.quantity = page.get_by_test_id("quantity")
+        self.increase_quantity = page.get_by_test_id("increase-quantity")
         self.add_to_cart_button = page.get_by_test_id("add-to-cart")
 
     def add_to_cart(self, quantity: int = 1):
