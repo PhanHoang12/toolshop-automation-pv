@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-01",
+  "environment": "Windows, Python 3.12.10, Playwright 1.64.1, Chromium; public sites; local execution, not CI",
+  "runs": {
+    "prod": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "cases": [
+        {
+          "test": "tests.api.test_products_api::test_search_api_returns_only_matching_names[hammer]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_search_api_returns_only_matching_names[saw]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_search_api_returns_only_matching_names[wrench]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_protected_or_missing_resource_returns_4xx[/users/me-401]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_carts_api::test_cart_add_product_quantity_two_is_stored",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_protected_or_missing_resource_returns_4xx[/products/does-not-exist-404]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_products_first_page_has_pagination_and_product_shape",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_users_api::test_register_empty_body_returns_422_with_field_errors",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_search_api_returns_only_matching_names[pliers]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_users_api::test_users_me_with_token_returns_own_profile",
+          "status": "passed"
+        },
+        {
+          "test": "tests.bdd.test_cart_bdd::test_adding_a_product_updates_the_cart_line_price_and_total[Combination Pliers-1]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_cart::test_cart_line_and_total_equal_unit_price_times_quantity[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.bdd.test_cart_bdd::test_adding_a_product_updates_the_cart_line_price_and_total[Claw Hammer-3]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog::test_search_unknown_keyword_shows_empty_state[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_account::test_account_saved_login_shows_own_title_and_user_menu[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog::test_catalog_sort_by_price_orders_visible_products[chromium-price,asc]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog::test_category_hammer_filter_shows_only_hammers[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog::test_catalog_sort_by_price_orders_visible_products[chromium-price,desc]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog_name_sort::test_catalog_sort_by_name_orders_visible_products[chromium-name,asc]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_login::test_login_empty_form_shows_email_and_password_errors[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog_name_sort::test_catalog_sort_by_name_orders_visible_products[chromium-name,desc]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_network::test_home_with_empty_product_list_shows_no_results[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_network::test_home_without_images_still_lists_products[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_product::test_product_details_match_catalogue_name_and_price[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_smoke::test_search_pliers_returns_only_matching_products[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_smoke::test_add_three_claw_hammers_updates_cart_badge[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_smoke::test_contact_empty_form_shows_subject_and_message_errors[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_smoke::test_login_unknown_email_shows_error_and_keeps_login_url[chromium]",
+          "status": "passed"
+        }
+      ]
+    },
+    "buggy": {
+      "tests": 28,
+      "failures": 11,
+      "errors": 1,
+      "cases": [
+        {
+          "test": "tests.api.test_products_api::test_search_api_returns_only_matching_names[hammer]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_search_api_returns_only_matching_names[saw]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_carts_api::test_cart_add_product_quantity_two_is_stored",
+          "status": "error"
+        },
+        {
+          "test": "tests.api.test_products_api::test_products_first_page_has_pagination_and_product_shape",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_search_api_returns_only_matching_names[wrench]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_search_api_returns_only_matching_names[pliers]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_protected_or_missing_resource_returns_4xx[/users/me-401]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.bdd.test_cart_bdd::test_adding_a_product_updates_the_cart_line_price_and_total[Combination Pliers-1]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.api.test_products_api::test_protected_or_missing_resource_returns_4xx[/products/does-not-exist-404]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_users_api::test_register_empty_body_returns_422_with_field_errors",
+          "status": "passed"
+        },
+        {
+          "test": "tests.api.test_users_api::test_users_me_with_token_returns_own_profile",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_cart::test_cart_line_and_total_equal_unit_price_times_quantity[chromium]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.bdd.test_cart_bdd::test_adding_a_product_updates_the_cart_line_price_and_total[Claw Hammer-3]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.ui.test_catalog::test_search_unknown_keyword_shows_empty_state[chromium]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.ui.test_catalog::test_catalog_sort_by_price_orders_visible_products[chromium-price,asc]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_account::test_account_saved_login_shows_own_title_and_user_menu[chromium]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.ui.test_catalog::test_catalog_sort_by_price_orders_visible_products[chromium-price,desc]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog_name_sort::test_catalog_sort_by_name_orders_visible_products[chromium-name,asc]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog::test_category_hammer_filter_shows_only_hammers[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_catalog_name_sort::test_catalog_sort_by_name_orders_visible_products[chromium-name,desc]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_login::test_login_empty_form_shows_email_and_password_errors[chromium]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.ui.test_network::test_home_without_images_still_lists_products[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_product::test_product_details_match_catalogue_name_and_price[chromium]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.ui.test_network::test_home_with_empty_product_list_shows_no_results[chromium]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.ui.test_smoke::test_search_pliers_returns_only_matching_products[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_smoke::test_login_unknown_email_shows_error_and_keeps_login_url[chromium]",
+          "status": "passed"
+        },
+        {
+          "test": "tests.ui.test_smoke::test_contact_empty_form_shows_subject_and_message_errors[chromium]",
+          "status": "failed"
+        },
+        {
+          "test": "tests.ui.test_smoke::test_add_three_claw_hammers_updates_cart_badge[chromium]",
+          "status": "failed"
+        }
+      ]
+    }
+  },
+  "screenshots_sha256": {
+    "BUG-001-BUGGY.png": "2fcc232be4f55a834b8febec167d58547c6da37bb2b01b0d73449b6d105b74d9",
+    "BUG-001-PROD.png": "2645acd0b640cd1e46ffb39298c651eb6701de161c32733212ebf37c56234015",
+    "BUG-002-BUGGY.png": "0561f219b608c745df38c979bb1a51f4965603e5398a7d86846e5f4f4f52cba9",
+    "BUG-002-PROD.png": "01af6186d105870bdbc2798e7228515815f1451d5c9cff444d5d800796ce3629",
+    "BUG-003-BUGGY.png": "d8ab313c1fb85cb2b87fbd68aa1f51a156a6008a3c8ac46f4fc7e69561854433",
+    "BUG-004-BUGGY.png": "825612f1f46622a2fbc4f16762047eacfb3d2bb919a572965dbdc867e71914fb",
+    "BUG-005-BUGGY.png": "eb4c8380cf6d710ae0bcfdacf472e5bb5d0f8dffbd50414990d29207b957b5ca",
+    "ci-final.png": "6fe035ed05e85ebfc1726f6a3fbb6115c5aafd38bb930cad14dce83c82003b40",
+    "ci-green.png": "f08eed82101cdeda7f5797f71e2aad0189f09131e5ad5d8e97f381ce7e6f368e",
+    "trace-viewer.png": "9c3509833b74c3e1150f949a87995efe6f7fda277681d1eafbe0efab483c6509"
+  }
+}
