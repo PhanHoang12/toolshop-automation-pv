@@ -1,5 +1,7 @@
 # Vấn đáp và kiểm tra trước khi nộp
 
+[Phiếu giải thích từng dòng cho bốn đoạn code](ORAL_DEFENSE.md).
+
 ## Hai đoạn mỗi người
 
 Đề xuất dựa trên lịch sử Git; thành viên xác nhận và tự tập. Không nhận phần AI
@@ -38,9 +40,9 @@ assertion và ví dụ sai mà test bắt được. Người kia hỏi ngẫu nh
 - [x] PROD local 28 passed; BUGGY 11 failed, 16 passed, 1 error.
 - [ ] Xác nhận họ tên/MSSV/phân công; thành viên tự review AI và ghi sửa đổi thật.
 - [ ] Thành viên khác tái hiện thủ công 5 bug và review báo cáo.
-- [ ] Push nhánh, tạo PR; CI PROD xanh 3 browser, BUGGY đỏ do assertion nghiệp vụ.
-- [ ] Tải report-buggy, đối chiếu version Docker, bổ sung URL run và ảnh CI mới.
-- [ ] Kiểm protection main: không yêu cầu BUGGY.
+- [x] Đã push, mở [PR #4](https://github.com/PhanHoang12/toolshop-automation-pv/pull/4); run #6 PROD xanh 3 browser, BUGGY đỏ tại pytest.
+- [x] Đã tải report-buggy, đối chiếu 5 lỗi trên Docker 2.5; bổ sung URL run và ảnh ci-final.png.
+- [x] Kiểm ruleset main ngày 01/12/2026: yêu cầu 1 Approve, không có required check BUGGY.
 - [ ] Có người khác Approve trước merge; giữ lịch sử hai commit AI để chấm.
 - [ ] Mỗi người tự tập hai đoạn và câu hỏi vấn đáp.
 
@@ -63,5 +65,5 @@ Khi sẵn sàng đưa nhánh lên GitHub:
 git push -u origin feature/sprint-final-bug-report
 ```
 
-Tạo PR vào main, thành viên còn lại đọc diff và Approve. Ảnh CI Sprint 2b trong
-README là lịch sử; bổ sung ảnh sprint cuối khi đã có kết quả thật.
+PR #4 đang mở vào main, thành viên còn lại cần đọc diff và Approve. README có cả
+ảnh lịch sử Sprint 2b và ảnh sprint cuối run #6, mỗi ảnh ghi rõ nguồn.

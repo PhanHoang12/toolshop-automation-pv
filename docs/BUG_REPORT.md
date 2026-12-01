@@ -6,9 +6,26 @@ BUGGY: https://with-bugs.practicesoftwaretesting.com (tiền tố `/#`).
 API tương ứng: `https://api.practicesoftwaretesting.com` và
 `https://api-with-bugs.practicesoftwaretesting.com`.
 
-**5 lỗi độc lập đã tái hiện.** Đây là bằng chứng chạy local trên site công khai,
-không phải kết quả job Docker mới trên GitHub. Phiên bản public có thể thay đổi;
-CI dùng image `2.5`, cần đối chiếu lại artifact sau khi mở PR.
+**5 lỗi độc lập đã tái hiện trên public site và CI Docker image `2.5`.**
+Ảnh từng lỗi dưới đây được chụp ở local; đối chứng CI riêng ở mục sau.
+
+## Đối chứng CI sprint cuối
+
+[Run #6, commit 8f4e223](https://github.com/PhanHoang12/toolshop-automation-pv/actions/runs/46682302811),
+[PR #4](https://github.com/PhanHoang12/toolshop-automation-pv/pull/4), ngày 01/12/2026.
+Ubuntu, Python 3.12.16; URL UI/API lần lượt localhost:4200 và localhost:8091.
+
+- PROD: Chromium 28 passed/19.31s; Firefox 28 passed/22.64s; WebKit 28 passed/21.58s.
+- BUGGY: **11 failed, 16 passed, 1 error / 72.86s**, không rerun.
+- Setup, containers và seed thành công; job đỏ ở pytest. Workflow tổng Success.
+- Đã tải và đọc [artifact report-buggy](https://github.com/PhanHoang12/toolshop-automation-pv/actions/runs/46682302811/artifacts/15506411067),
+  ID 15506411067, chứa HTML, JUnit và 12 trace; hạn lưu đến 08/12/2026.
+- Năm lỗi BUG-001…005 đều khớp actual trên public site; các failure không tính
+  cũng khớp bảng phân loại. Không phát sinh thêm mã bug vì chạy trên CI.
+- Các đường dẫn trace ghi từng lỗi bên dưới nằm trong `test-results/` của artifact;
+  ở local chúng nằm dưới `test-results/final-buggy/`.
+
+![CI xác nhận PROD xanh và BUGGY đỏ](screenshots/ci-final.png)
 
 ## Kết quả và nguồn bằng chứng
 
@@ -23,8 +40,7 @@ CI dùng image `2.5`, cần đối chiếu lại artifact sau khi mở PR.
 - Report local: `report-final-buggy.html`, `test-results/final-buggy.xml`;
   mỗi thư mục test trong `test-results/final-buggy/` có `trace.zip` và ảnh thất bại.
   Các file này được ignore; chỉ ảnh chọn lọc dưới `docs/screenshots/` đưa vào Git.
-- CI được cấu hình upload artifact **report-buggy** (7 ngày). Chưa có run của
-  nhánh cuối tại thời điểm lập báo cáo; không gán trace local cho artifact chưa chạy.
+- CI upload artifact **report-buggy** (7 ngày); đối chứng run và trace ở mục trên.
 - Ảnh BUG-001/002 được chụp thêm bằng thao tác thật để giữ toast trước khi biến mất.
   BUG-003/004/005 là ảnh nguyên gốc từ lượt pytest thất bại.
 
@@ -142,6 +158,5 @@ Trace: `tests-ui-test-product-py-test-product-details-match-catalogue-name-and-p
 
 Chạy toàn bộ suite với cấu hình README, không lọc riêng test đỏ, không dùng rerun
 trên BUGGY. Mở trace: `python -m playwright show-trace <đường-dẫn-trace.zip>`.
-Sau khi CI chạy, tải `report-buggy`, đối chiếu từng lỗi với version Docker;
-ghi URL run và tên thư mục trace thực tế. Thành viên khác cần tái hiện thủ công
+Artifact CI đã được tải và đối chiếu với version Docker. Thành viên khác cần tái hiện thủ công
 5 lỗi và xác nhận review; tài liệu này không tự nhận bước đó đã hoàn tất.

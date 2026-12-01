@@ -106,7 +106,22 @@ Ngày 01/12/2026, Windows/Python 3.12.10, Chromium, site công khai:
 Hai lượt PROD trước lượt xanh cuối có 27 passed/1 failed do timeout account hoặc
 catalogue; không che kết quả thiếu ổn định này. Report local cuối:
 report-acceptance-prod.html và report-final-buggy.html.
-**Chưa chạy CI nhánh cuối; Docker daemon local chưa hoạt động.**
+CI sprint cuối đã được xác minh trên Docker image 2.5, Ubuntu/Python 3.12.16,
+commit `8f4e223`, [PR #4](https://github.com/PhanHoang12/toolshop-automation-pv/pull/4),
+[run #6](https://github.com/PhanHoang12/toolshop-automation-pv/actions/runs/46682302811):
+
+| Job CI | Kết quả |
+|---|---|
+| Chromium PROD | 28 passed / 19.31s |
+| Firefox PROD | 28 passed / 22.64s |
+| WebKit PROD | 28 passed / 21.58s |
+| BUGGY Chromium | 11 failed, 16 passed, 1 error / 72.86s; đỏ đúng ở bước pytest |
+
+Ba job PROD không phát sinh rerun. Artifact `report-buggy` đã tải và kiểm JUnit/trace;
+cả 5 lỗi độc lập khớp public site. Workflow tổng Success nhờ continue-on-error.
+Ruleset main yêu cầu 1 Approve, không có required check BUGGY.
+
+![CI sprint cuối: PROD xanh, BUGGY đỏ dự kiến](docs/screenshots/ci-final.png)
 
 Ảnh CI là **Sprint 2b**, commit 2b7c593,
 [run #4 đã thành công](https://github.com/PhanHoang12/toolshop-automation-pv/actions/runs/45379184513).
@@ -164,7 +179,8 @@ ghi phần sửa thật và commit tiếp nếu có; không nhận phần AI là
 
 - pages/: locator/thao tác; tests/: assertion; data/: dữ liệu; conftest.py: fixtures/env.
 - tests/bdd/features/: Gherkin; toolshop/: Docker/start; .github/workflows/: CI.
-- docs/: [Sprint 1](docs/sprint-1.md), [Sprint 2](docs/sprint-2.md), báo cáo, ảnh.
+- docs/: [Sprint 1](docs/sprint-1.md), [Sprint 2](docs/sprint-2.md), báo cáo, ảnh,
+  [phiếu giải thích từng dòng để tập vấn đáp](docs/ORAL_DEFENSE.md).
 
 Chờ điều kiện/phản hồi mạng, không chờ cố định. Không commit .env, token, .venv,
 test-results/, HTML report hoặc storage state. Main nhận thay đổi qua PR với
